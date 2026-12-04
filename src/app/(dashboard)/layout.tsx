@@ -25,9 +25,11 @@ const NAV: Record<AppRole, { href: string; label: string }[]> = {
     { href: '/dashboard/opportunities', label: 'Opportunities' },
   ],
   admin: [
-    { href: '/dashboard', label: 'Overview' },
+    { href: '/admin', label: 'Overview' },
     { href: '/dashboard/users', label: 'Users' },
     { href: '/dashboard/providers', label: 'Providers' },
+    { href: '/admin/volunteers', label: 'Volunteer Applications' },
+    { href: '/admin/problem-reports', label: 'Problem Reports' },
     { href: '/dashboard/audit', label: 'Audit Logs' },
   ],
 }

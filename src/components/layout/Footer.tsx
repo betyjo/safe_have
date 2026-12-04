@@ -6,7 +6,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <div className="font-bold text-xl text-[#4dd9e8] mb-2">SAFEHAVEN</div>
+            <div className="font-bold text-xl text-[#8ca9c9] mb-2">SAFEHAVEN</div>
             <p className="text-sm">A platform dedicated to supporting survivors of gender-based violence with confidential reporting and access to services.</p>
           </div>
           <div>

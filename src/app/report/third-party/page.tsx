@@ -64,12 +64,12 @@ export default function ThirdPartyReportPage() {
           <h1 className="text-2xl font-bold text-gray-900 mb-3">Concern submitted</h1>
           <p className="text-gray-600 mb-4">Thank you for caring enough to reach out. A trained caseworker will review your submission.</p>
           {reference && (
-            <div className="bg-[#e0f2f4] rounded-lg p-4 mb-6">
+            <div className="bg-[#e8eef7] rounded-lg p-4 mb-6">
               <p className="text-sm text-gray-600">Reference number</p>
-              <p className="text-2xl font-mono font-bold text-[#0d6b75]">{reference}</p>
+              <p className="text-2xl font-mono font-bold text-[#1e3a5f]">{reference}</p>
             </div>
           )}
-          <Link href="/" className="text-[#0d6b75] underline text-sm">Return to home</Link>
+          <Link href="/" className="text-[#1e3a5f] underline text-sm">Return to home</Link>
         </div>
       </main>
     )
@@ -83,7 +83,7 @@ export default function ThirdPartyReportPage() {
           <QuickExit />
         </div>
 
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-8 text-sm text-blue-800">
+        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-8 text-sm text-blue-800">
           <p className="font-semibold mb-1">About third-party reports</p>
           <p>This form is for reporting concerns about someone else. You can remain completely anonymous. The caseworker who reviews this report will treat it as a concern to investigate — it does not automatically verify or confirm any allegations.</p>
         </div>
@@ -98,7 +98,7 @@ export default function ThirdPartyReportPage() {
               Type of abuse suspected
             </label>
             <select id="abuse-type" value={abuseType} onChange={e => setAbuseType(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d6b75]">
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
               <option value="">Select…</option>
               {ABUSE_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
             </select>
@@ -116,7 +116,7 @@ export default function ThirdPartyReportPage() {
               onChange={e => setDescription(e.target.value)}
               rows={5}
               placeholder="Describe your concern…"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d6b75]"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
             />
           </div>
 
@@ -126,12 +126,12 @@ export default function ThirdPartyReportPage() {
             </label>
             <input id="reporter-contact" type="text" value={reporterContact} onChange={e => setReporterContact(e.target.value)}
               placeholder="Email or phone — only if you are comfortable sharing"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d6b75]" />
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
             <p className="text-xs text-gray-500 mt-1">Leave blank to submit anonymously. Your details will never be shared with the person the report is about.</p>
           </div>
 
-          <label className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${acknowledged ? 'border-[#0d6b75] bg-[#e0f2f4]' : 'border-gray-200 hover:border-gray-300'}`}>
-            <input type="checkbox" required checked={acknowledged} onChange={e => setAcknowledged(e.target.checked)} className="mt-0.5 accent-[#0d6b75]" />
+          <label className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${acknowledged ? 'border-[#1e3a5f] bg-[#e8eef7]' : 'border-gray-200 hover:border-gray-300'}`}>
+            <input type="checkbox" required checked={acknowledged} onChange={e => setAcknowledged(e.target.checked)} className="mt-0.5 accent-[#1e3a5f]" />
             <p className="text-sm text-gray-700">
               I understand that this report will be reviewed by a caseworker and is <strong>not automatically treated as verified evidence</strong>. I have submitted this in good faith based on genuine concern.
             </p>
@@ -142,7 +142,7 @@ export default function ThirdPartyReportPage() {
             <button
               type="submit"
               disabled={loading || !acknowledged || description.trim().length < 10}
-              className="h-10 px-6 bg-[#0d6b75] hover:bg-[#094d55] text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40"
+              className="h-10 px-6 bg-[#1e3a5f] hover:bg-[#142847] text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40"
             >
               {loading ? 'Submitting…' : 'Submit concern'}
             </button>

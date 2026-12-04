@@ -10,7 +10,7 @@ export default function SafetyPage() {
     <main className="flex-1 py-16 px-4">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-          <h1 className="text-4xl font-bold text-[#0d6b75]">Safety &amp; Privacy</h1>
+          <h1 className="text-4xl font-bold text-[#1e3a5f]">Safety &amp; Privacy</h1>
           <QuickExit />
         </div>
         <p className="text-gray-600 text-lg mb-12">
@@ -20,7 +20,7 @@ export default function SafetyPage() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">Quick Exit button</h2>
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-5 mb-4">
+          <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-5 mb-4">
             <p className="text-yellow-900 text-sm font-medium mb-2">
               The red Quick Exit button appears in the navigation bar on every page.
             </p>
@@ -56,7 +56,7 @@ export default function SafetyPage() {
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">What data we collect</h2>
           <div className="space-y-4">
-            <div className="bg-[#f8faf9] rounded-xl p-5">
+            <div className="bg-[#fafaf8] rounded-2xl p-5">
               <h3 className="font-semibold text-gray-900 mb-2">If you submit a report anonymously</h3>
               <p className="text-gray-600 text-sm">
                 We store only the information you enter in the form — your description of events,
@@ -65,7 +65,7 @@ export default function SafetyPage() {
                 connection metadata temporarily.
               </p>
             </div>
-            <div className="bg-[#f8faf9] rounded-xl p-5">
+            <div className="bg-[#fafaf8] rounded-2xl p-5">
               <h3 className="font-semibold text-gray-900 mb-2">If you create an account</h3>
               <p className="text-gray-600 text-sm">
                 We store your email address, chosen display name, and role. We use this to link
@@ -73,7 +73,7 @@ export default function SafetyPage() {
                 is never stored in plain text.
               </p>
             </div>
-            <div className="bg-[#f8faf9] rounded-xl p-5">
+            <div className="bg-[#fafaf8] rounded-2xl p-5">
               <h3 className="font-semibold text-gray-900 mb-2">If you consent to contact</h3>
               <p className="text-gray-600 text-sm">
                 If you explicitly choose to allow follow-up contact, we store your preferred contact
@@ -85,7 +85,7 @@ export default function SafetyPage() {
 
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">Anonymity limitations</h2>
-          <div className="bg-red-50 border border-red-200 rounded-xl p-5">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-5">
             <p className="text-red-800 text-sm mb-3 font-medium">
               Full anonymity cannot be guaranteed in all circumstances.
             </p>
@@ -114,7 +114,7 @@ export default function SafetyPage() {
           <p className="text-gray-700 mb-3">
             If you have created an account, you can request to have your data deleted at any time
             by contacting us through the{' '}
-            <a href="/contact" className="text-[#0d6b75] underline">contact page</a>.
+            <a href="/contact" className="text-[#1e3a5f] underline">contact page</a>.
             Anonymous reports cannot be linked back to you once submitted without an account.
           </p>
         </section>

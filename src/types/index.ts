@@ -6,6 +6,8 @@ export type CasePriority = 'low' | 'medium' | 'high' | 'urgent'
 export type ReferralStatus = 'pending' | 'accepted' | 'declined' | 'completed'
 export type ConsentStatus = 'pending' | 'given' | 'withdrawn'
 export type VerificationStatus = 'unverified' | 'pending' | 'verified' | 'rejected'
+export type ClearanceStatus = 'pending' | 'approved' | 'rejected'
+export type ProblemReportStatus = 'open' | 'in_progress' | 'resolved'
 
 export interface Profile {
   id: string
@@ -41,4 +43,32 @@ export interface Case {
   priority: CasePriority
   created_at: string
   assigned_to: string | null
+}
+
+export interface VolunteerApplication {
+  id: string
+  user_id: string | null
+  name: string
+  email: string
+  phone: string | null
+  skills: string[]
+  availability: string | null
+  background_check_consent: boolean
+  clearance_status: ClearanceStatus
+  submission_date: string
+  reviewed_by: string | null
+  reviewed_at: string | null
+  created_at: string
+}
+
+export interface ProblemReport {
+  id: string
+  user_id: string | null
+  subject: string
+  description: string
+  contact_email: string | null
+  status: ProblemReportStatus
+  created_at: string
+  resolved_at: string | null
+  resolved_by: string | null
 }

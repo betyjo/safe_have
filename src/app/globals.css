@@ -10,15 +10,16 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-primary: #0d6b75;
-  --color-primary-dark: #094d55;
-  --color-primary-light: #e0f2f4;
-  --color-accent: #c5703e;
+  --color-primary: #1e3a5f;
+  --color-primary-dark: #142847;
+  --color-primary-light: #e8eef7;
+  --color-accent: #c0616b;
+  --color-accent-light: #fdf0f1;
   --color-safe: #2d6a4f;
   --color-warning: #b45309;
   --color-danger: #991b1b;
-  --color-surface: #f8faf9;
-  --color-muted: #6b7280;
+  --color-surface: #fafaf8;
+  --color-muted: #64748b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,5 +32,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }

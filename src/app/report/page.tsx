@@ -9,7 +9,7 @@ export default function ReportPage() {
     <main className="flex-1 py-16 px-4">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-          <h1 className="text-4xl font-bold text-[#0d6b75]">Report abuse</h1>
+          <h1 className="text-4xl font-bold text-[#1e3a5f]">Report abuse</h1>
           <QuickExit />
         </div>
 
@@ -18,13 +18,13 @@ export default function ReportPage() {
           No information will be shared without your consent.
         </p>
 
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-10 text-sm text-yellow-800">
+        <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 mb-10 text-sm text-yellow-800">
           <strong>If you are in immediate danger</strong> — do not wait to submit a report. Call your local emergency services now.
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-10">
           {/* Direct report */}
-          <div className="bg-white rounded-xl border-2 border-red-200 shadow-sm p-8 flex flex-col">
+          <div className="bg-white rounded-2xl border-2 border-red-200 shadow-sm p-8 flex flex-col">
             <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
               <span className="text-2xl">🛡️</span>
             </div>
@@ -35,14 +35,14 @@ export default function ReportPage() {
             </p>
             <Link
               href="/report/direct"
-              className="inline-flex items-center justify-center h-11 px-6 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-lg transition-colors text-sm"
+              className="inline-flex items-center justify-center h-11 px-6 bg-[#c0616b] hover:bg-[#a84f58] text-white font-semibold rounded-lg transition-colors text-sm"
             >
               Start a direct report
             </Link>
           </div>
 
           {/* Third-party report */}
-          <div className="bg-white rounded-xl border-2 border-gray-200 shadow-sm p-8 flex flex-col">
+          <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-sm p-8 flex flex-col">
             <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
               <span className="text-2xl">👥</span>
             </div>
@@ -53,14 +53,14 @@ export default function ReportPage() {
             </p>
             <Link
               href="/report/third-party"
-              className="inline-flex items-center justify-center h-11 px-6 bg-[#0d6b75] hover:bg-[#094d55] text-white font-semibold rounded-lg transition-colors text-sm"
+              className="inline-flex items-center justify-center h-11 px-6 bg-[#1e3a5f] hover:bg-[#142847] text-white font-semibold rounded-lg transition-colors text-sm"
             >
               Submit a concern
             </Link>
           </div>
         </div>
 
-        <div className="bg-[#f8faf9] rounded-xl p-6 space-y-3">
+        <div className="bg-[#fafaf8] rounded-2xl p-6 space-y-3">
           <h3 className="font-semibold text-gray-900">What happens after you report?</h3>
           <ol className="text-gray-700 text-sm space-y-2 list-decimal list-inside">
             <li>Your report is securely received and assigned to a trained caseworker.</li>

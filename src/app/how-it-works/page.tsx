@@ -40,7 +40,7 @@ export default function HowItWorksPage() {
   return (
     <main className="flex-1 py-16 px-4">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-bold text-[#0d6b75] mb-4">How it works</h1>
+        <h1 className="text-4xl font-bold text-[#1e3a5f] mb-4">How it works</h1>
         <p className="text-gray-600 text-lg mb-12">
           SAFEHAVEN guides you through a clear, safe process — from first report to long-term support.
         </p>
@@ -49,7 +49,7 @@ export default function HowItWorksPage() {
           {steps.map((step) => (
             <div key={step.number} className="flex gap-6">
               <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-[#0d6b75] rounded-full flex items-center justify-center">
+                <div className="w-14 h-14 bg-[#1e3a5f] rounded-full flex items-center justify-center">
                   <span className="text-white text-xl font-bold">{step.number}</span>
                 </div>
               </div>
@@ -59,7 +59,7 @@ export default function HowItWorksPage() {
                 {step.action && (
                   <Link
                     href={step.action.href}
-                    className="inline-flex items-center text-sm font-semibold text-[#0d6b75] hover:underline"
+                    className="inline-flex items-center text-sm font-semibold text-[#1e3a5f] hover:underline"
                   >
                     {step.action.label} →
                   </Link>
@@ -72,7 +72,7 @@ export default function HowItWorksPage() {
           ))}
         </div>
 
-        <div className="mt-12 bg-red-50 border border-red-200 rounded-xl p-6">
+        <div className="mt-12 bg-red-50 border border-red-200 rounded-2xl p-6">
           <p className="text-red-800 font-semibold mb-1">If you are in immediate danger</p>
           <p className="text-red-700 text-sm">
             Do not wait to submit a report. Call your local emergency services immediately.

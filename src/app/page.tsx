@@ -5,25 +5,25 @@ export default function HomePage() {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="bg-[#0d6b75] text-white py-20 px-4">
+      <section className="bg-[#1e3a5f] text-white py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
             You are not alone. Help is here.
           </h1>
-          <p className="text-xl text-[#e0f2f4] mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-[#e8eef7] mb-8 max-w-2xl mx-auto">
             SAFEHAVEN provides a confidential, secure space to report abuse, access support services,
             and begin the journey toward safety and recovery.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/report"
-              className="inline-flex items-center justify-center h-12 px-8 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-lg transition-colors text-base"
+              className="inline-flex items-center justify-center h-12 px-8 bg-[#c0616b] hover:bg-[#a84f58] text-white font-semibold rounded-lg transition-colors text-base"
             >
               Report Abuse Safely
             </Link>
             <Link
               href="/find-support"
-              className="inline-flex items-center justify-center h-12 px-8 bg-white text-[#0d6b75] hover:bg-[#e0f2f4] font-semibold rounded-lg transition-colors text-base"
+              className="inline-flex items-center justify-center h-12 px-8 bg-white text-[#1e3a5f] hover:bg-[#e8eef7] font-semibold rounded-lg transition-colors text-base"
             >
               Find Support
             </Link>
@@ -32,11 +32,11 @@ export default function HomePage() {
       </section>
 
       {/* CTA Cards */}
-      <section className="py-16 px-4 bg-[#f8faf9]">
+      <section className="py-16 px-4 bg-[#fafaf8]">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
+              <div className="w-12 h-12 bg-[#fdf0f1] rounded-full flex items-center justify-center mb-4">
                 <span className="text-2xl">🛡️</span>
               </div>
               <h2 className="text-xl font-bold text-gray-900 mb-3">Report Abuse Safely</h2>
@@ -46,14 +46,14 @@ export default function HomePage() {
               </p>
               <Link
                 href="/report"
-                className="inline-flex items-center justify-center h-10 px-4 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-lg transition-colors text-sm"
+                className="inline-flex items-center justify-center h-10 px-4 bg-[#c0616b] hover:bg-[#a84f58] text-white font-semibold rounded-lg transition-colors text-sm"
               >
                 Start a Report
               </Link>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col">
-              <div className="w-12 h-12 bg-[#e0f2f4] rounded-full flex items-center justify-center mb-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
+              <div className="w-12 h-12 bg-[#e8eef7] rounded-full flex items-center justify-center mb-4">
                 <span className="text-2xl">🤝</span>
               </div>
               <h2 className="text-xl font-bold text-gray-900 mb-3">Find Support</h2>
@@ -63,13 +63,13 @@ export default function HomePage() {
               </p>
               <Link
                 href="/find-support"
-                className="inline-flex items-center justify-center h-10 px-4 bg-[#0d6b75] hover:bg-[#094d55] text-white font-semibold rounded-lg transition-colors text-sm"
+                className="inline-flex items-center justify-center h-10 px-4 bg-[#1e3a5f] hover:bg-[#142847] text-white font-semibold rounded-lg transition-colors text-sm"
               >
                 Browse Services
               </Link>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
               <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
                 <span className="text-2xl">🌱</span>
               </div>
@@ -123,8 +123,8 @@ export default function HomePage() {
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How it works</h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="w-14 h-14 bg-[#e0f2f4] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#0d6b75]">1</span>
+              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-[#1e3a5f]">1</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Submit a report</h3>
               <p className="text-gray-600 text-sm">
@@ -133,8 +133,8 @@ export default function HomePage() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-14 h-14 bg-[#e0f2f4] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#0d6b75]">2</span>
+              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-[#1e3a5f]">2</span>
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">Caseworker review</h3>
               <p className="text-gray-600 text-sm">
@@ -143,10 +143,10 @@ export default function HomePage() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-14 h-14 bg-[#e0f2f4] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#0d6b75]">3</span>
+              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-[#1e3a5f]">3</span>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Connect & recover</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Connect &amp; recover</h3>
               <p className="text-gray-600 text-sm">
                 Get connected with verified support organisations and begin
                 your path toward safety and independence.

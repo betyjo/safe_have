@@ -55,7 +55,7 @@ export default function RebuildPage() {
     <main className="flex-1 py-16 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="mb-12">
-          <h1 className="text-4xl font-bold text-[#0d6b75] mb-4">Rebuild your independence</h1>
+          <h1 className="text-4xl font-bold text-[#1e3a5f] mb-4">Rebuild your independence</h1>
           <p className="text-gray-600 text-lg max-w-2xl">
             Recovery is not just about immediate safety — it is about building a stable, independent
             future. These resources are here to help you get there.
@@ -66,7 +66,7 @@ export default function RebuildPage() {
           {resources.map((r) => (
             <div
               key={r.title}
-              className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col"
+              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col"
             >
               <div className="text-3xl mb-3">{r.emoji}</div>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">{r.title}</h2>
@@ -76,7 +76,7 @@ export default function RebuildPage() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-sm font-medium text-[#0d6b75] hover:underline"
+                    className="text-sm font-medium text-[#1e3a5f] hover:underline"
                   >
                     {link.label} →
                   </Link>
@@ -86,9 +86,9 @@ export default function RebuildPage() {
           ))}
         </div>
 
-        <div className="mt-12 bg-[#e0f2f4] rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+        <div className="mt-12 bg-[#e8eef7] rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
           <div className="flex-1">
-            <h2 className="text-xl font-semibold text-[#0d6b75] mb-2">Get involved</h2>
+            <h2 className="text-xl font-semibold text-[#1e3a5f] mb-2">Get involved</h2>
             <p className="text-gray-700 text-sm">
               Whether you want to volunteer your time, donate resources, or simply share the platform
               with someone who needs it — every contribution makes a difference.
@@ -97,13 +97,13 @@ export default function RebuildPage() {
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/volunteer"
-              className="inline-flex items-center justify-center h-10 px-5 bg-[#0d6b75] hover:bg-[#094d55] text-white font-semibold rounded-lg transition-colors text-sm"
+              className="inline-flex items-center justify-center h-10 px-5 bg-[#1e3a5f] hover:bg-[#142847] text-white font-semibold rounded-lg transition-colors text-sm"
             >
               Volunteer
             </Link>
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center h-10 px-5 border border-[#0d6b75] text-[#0d6b75] hover:bg-[#e0f2f4] font-semibold rounded-lg transition-colors text-sm"
+              className="inline-flex items-center justify-center h-10 px-5 border border-[#1e3a5f] text-[#1e3a5f] hover:bg-[#e8eef7] font-semibold rounded-lg transition-colors text-sm"
             >
               Donate
             </Link>

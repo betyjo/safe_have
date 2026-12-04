@@ -7,7 +7,7 @@ export default async function DashboardRootPage() {
 
   if (role === 'caseworker') redirect('/dashboard/incoming')
   if (role === 'provider') redirect('/dashboard/services')
-  if (role === 'admin') redirect('/dashboard/users')
+  if (role === 'admin') redirect('/admin')
 
   redirect('/dashboard/overview')
 }

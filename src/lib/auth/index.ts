@@ -23,3 +23,10 @@ export async function getUserRole(userId: string): Promise<AppRole | null> {
     .single()
   return (data?.role as AppRole) ?? null
 }
+
+export async function requireRole(role: AppRole) {
+  const user = await requireAuth()
+  const userRole = await getUserRole(user.id)
+  if (userRole !== role) redirect('/dashboard')
+  return user
+}

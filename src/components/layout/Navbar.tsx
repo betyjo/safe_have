@@ -9,6 +9,8 @@ import { Menu, X } from 'lucide-react'
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/find-support', label: 'Find Support' },
+  { href: '/volunteer', label: 'Volunteer' },
+  { href: '/report-problem', label: 'Report Problem' },
   { href: '/how-it-works', label: 'How It Works' },
   { href: '/about', label: 'About' },
 ]
@@ -18,10 +20,10 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="font-bold text-xl text-[#0d6b75] tracking-tight">SAFEHAVEN</Link>
+          <Link href="/" className="font-bold text-xl text-[#1e3a5f] tracking-tight">SAFEHAVEN</Link>
 
           <div className="hidden md:flex items-center gap-6">
             {navLinks.map(link => (
@@ -30,8 +32,8 @@ export function Navbar() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   pathname === link.href
-                    ? 'text-[#0d6b75]'
-                    : 'text-gray-600 hover:text-[#0d6b75]'
+                    ? 'text-[#1e3a5f]'
+                    : 'text-gray-600 hover:text-[#1e3a5f]'
                 }`}
               >
                 {link.label}
@@ -39,7 +41,7 @@ export function Navbar() {
             ))}
             <Link
               href="/report"
-              className="inline-flex items-center justify-center h-9 px-4 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-lg transition-colors"
+              className="inline-flex items-center justify-center h-9 px-4 bg-[#c0616b] hover:bg-[#a84f58] text-white text-sm font-semibold rounded-lg transition-colors"
             >
               Report Abuse
             </Link>
@@ -64,7 +66,7 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`text-sm font-medium ${
-                  pathname === link.href ? 'text-[#0d6b75]' : 'text-gray-700'
+                  pathname === link.href ? 'text-[#1e3a5f]' : 'text-gray-700'
                 }`}
               >
                 {link.label}
@@ -73,7 +75,7 @@ export function Navbar() {
             <Link
               href="/report"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center h-9 px-4 bg-red-700 text-white text-sm font-semibold rounded-lg"
+              className="inline-flex items-center justify-center h-9 px-4 bg-[#c0616b] hover:bg-[#a84f58] text-white text-sm font-semibold rounded-lg"
             >
               Report Abuse
             </Link>

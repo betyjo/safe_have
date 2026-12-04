@@ -35,12 +35,10 @@ export default async function FindSupportPage({
   const { category } = await searchParams
 
   const supabase = await createClient()
-  const query = supabase
+  const { data: dbProviders, error } = await supabase
     .from('service_providers')
     .select('id, name, description, category, location, contact_info, operating_hours, verification_status, referral_available')
     .eq('verification_status', 'verified')
-
-  const { data: dbProviders, error } = await query
   const isDemo = error || !dbProviders || dbProviders.length === 0
   const allProviders: ServiceProvider[] = isDemo ? DEMO_PROVIDERS : (dbProviders as ServiceProvider[])
   const filtered = category ? allProviders.filter(p => p.category.toLowerCase() === category.toLowerCase()) : allProviders
@@ -49,12 +47,12 @@ export default async function FindSupportPage({
     <main className="flex-1 py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-[#0d6b75] mb-3">Find Support</h1>
+          <h1 className="text-4xl font-bold text-[#1e3a5f] mb-3">Find Support</h1>
           <p className="text-gray-600 text-lg">Connect with verified organisations offering confidential, professional support.</p>
         </div>
 
         {isDemo && (
-          <div className="mb-6 bg-yellow-50 border border-yellow-300 rounded-xl p-4 text-sm text-yellow-800">
+          <div className="mb-6 bg-yellow-50 border border-yellow-300 rounded-2xl p-4 text-sm text-yellow-800">
             <strong>DEMONSTRATION DATA</strong> — These are not real organisations. This content is placeholder until verified providers are confirmed.
           </div>
         )}
@@ -63,7 +61,7 @@ export default async function FindSupportPage({
         <div className="flex flex-wrap gap-2 mb-8">
           <Link
             href="/find-support"
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${!category ? 'bg-[#0d6b75] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${!category ? 'bg-[#1e3a5f] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
           >
             All
           </Link>
@@ -71,7 +69,7 @@ export default async function FindSupportPage({
             <Link
               key={cat}
               href={`/find-support?category=${cat}`}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category?.toLowerCase() === cat.toLowerCase() ? 'bg-[#0d6b75] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category?.toLowerCase() === cat.toLowerCase() ? 'bg-[#1e3a5f] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
             >
               {cat}
             </Link>
@@ -81,16 +79,16 @@ export default async function FindSupportPage({
         {filtered.length === 0 ? (
           <div className="text-center py-16 text-gray-500">
             <p className="text-lg mb-2">No services found in this category.</p>
-            <Link href="/find-support" className="text-[#0d6b75] underline text-sm">View all services</Link>
+            <Link href="/find-support" className="text-[#1e3a5f] underline text-sm">View all services</Link>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map(p => (
-              <div key={p.id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col">
+              <div key={p.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col">
                 <div className="flex items-start justify-between mb-3">
                   <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${categoryColors[p.category] ?? 'bg-gray-100 text-gray-700'}`}>{p.category}</span>
                   {p.referral_available && (
-                    <span className="text-xs text-[#0d6b75] font-medium">Referrals available</span>
+                    <span className="text-xs text-[#1e3a5f] font-medium">Referrals available</span>
                   )}
                 </div>
                 <h2 className="text-lg font-semibold text-gray-900 mb-2">{p.name}</h2>
@@ -105,7 +103,7 @@ export default async function FindSupportPage({
           </div>
         )}
 
-        <div className="mt-12 bg-red-50 border border-red-200 rounded-xl p-5">
+        <div className="mt-12 bg-red-50 border border-red-200 rounded-2xl p-5">
           <p className="text-red-800 font-semibold text-sm">Need help immediately?</p>
           <p className="text-red-700 text-sm mt-1">If you are in immediate danger, do not wait — call your local emergency services now. SAFEHAVEN is a support platform and cannot dispatch emergency assistance.</p>
         </div>
