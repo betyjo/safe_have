@@ -2,7 +2,13 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import OpenAI from 'openai'
 
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+// Lazy initialisation — runs at request time, not at module evaluation / build time.
+// This prevents the build from failing when OPENAI_API_KEY is not set in the build environment.
+function getOpenAIClient() {
+  const apiKey = process.env.OPENAI_API_KEY
+  if (!apiKey) throw new Error('OPENAI_API_KEY is not configured')
+  return new OpenAI({ apiKey })
+}
 
 const chatSchema = z.object({
   message: z.string().min(1).max(2000),
@@ -102,6 +108,7 @@ export async function POST(request: Request) {
   const { message, language, history } = result.data
 
   try {
+    const client = getOpenAIClient()
     const completion = await client.chat.completions.create({
       model: 'gpt-4o',
       messages: [
@@ -131,6 +138,11 @@ export async function POST(request: Request) {
       )
     }
     if (code === 'invalid_api_key' || status === 401) {
+      return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
+    }
+    // Key missing entirely (thrown by getOpenAIClient)
+    const msg = err instanceof Error ? err.message : ''
+    if (msg.includes('OPENAI_API_KEY is not configured')) {
       return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
     }
     return NextResponse.json({ error: 'AI service temporarily unavailable. Please try again in a moment.' }, { status: 503 })
