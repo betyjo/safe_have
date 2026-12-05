@@ -2,30 +2,45 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { QuickExit } from './QuickExit'
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/find-support', label: 'Find Support' },
   { href: '/volunteer', label: 'Volunteer' },
-  { href: '/report-problem', label: 'Report Problem' },
   { href: '/how-it-works', label: 'How It Works' },
   { href: '/about', label: 'About' },
-  { href: '/ai-assistant', label: '✦ AI Assistant' },
+  { href: '/ai-assistant', label: '✦ AI' },
 ]
 
 export function Navbar() {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#1e4a30] bg-[#07100C]/95 backdrop-blur-md">
+    <nav
+      className="sticky top-0 z-50 backdrop-blur-md"
+      style={{
+        background: 'rgba(6,13,20,0.92)',
+        borderBottom: '1px solid rgba(12,192,223,0.15)',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
 
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            <span className="text-xl font-bold tracking-widest text-[#20D879] text-glow">
-              SAFE<span className="text-[#A4FFD0]">HAVEN</span>
+            <span
+              className="text-xl font-black tracking-widest"
+              style={{
+                background: 'linear-gradient(135deg, #0cc0df, #ffde59)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              SAFEHAVEN
             </span>
           </Link>
 
@@ -35,7 +50,11 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#7BC99A] hover:text-[#20D879] hover:bg-[#10291B] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium transition-all"
+                style={{
+                  color: pathname === link.href ? '#0cc0df' : 'rgba(255,255,255,0.5)',
+                  background: pathname === link.href ? 'rgba(12,192,223,0.08)' : 'transparent',
+                }}
               >
                 {link.label}
               </Link>
@@ -45,16 +64,21 @@ export function Navbar() {
           {/* Right side */}
           <div className="hidden md:flex items-center gap-3">
             <Link
-              href="/report"
-              className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] text-sm font-bold transition-all shadow-[0_0_12px_rgba(32,216,121,0.3)] hover:shadow-[0_0_20px_rgba(32,216,121,0.5)]"
+              href="/login"
+              className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-medium transition-all"
+              style={{ color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}
             >
-              Report Abuse
+              Sign in
             </Link>
             <Link
-              href="/dashboard"
-              className="inline-flex items-center justify-center h-9 px-4 rounded-lg border border-[#1e4a30] text-[#7BC99A] hover:border-[#20D879] hover:text-[#20D879] text-sm font-medium transition-all"
+              href="/report"
+              className="inline-flex items-center justify-center h-9 px-4 rounded-lg text-sm font-bold transition-all text-[#060d14]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(12,192,223,0.875), rgba(255,222,89,0.875))',
+                boxShadow: '0 0 14px rgba(12,192,223,0.3)',
+              }}
             >
-              Dashboard
+              Report Abuse
             </Link>
             <QuickExit />
           </div>
@@ -64,7 +88,8 @@ export function Navbar() {
             <QuickExit />
             <button
               onClick={() => setOpen(!open)}
-              className="p-2 rounded-lg text-[#7BC99A] hover:text-[#20D879] hover:bg-[#10291B] transition-colors"
+              className="p-2 rounded-lg transition-colors"
+              style={{ color: 'rgba(255,255,255,0.5)' }}
               aria-label="Toggle menu"
             >
               {open ? (
@@ -83,32 +108,38 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-[#1e4a30] bg-[#07100C]">
+        <div
+          className="md:hidden"
+          style={{ borderTop: '1px solid rgba(12,192,223,0.1)', background: 'rgba(6,13,20,0.98)' }}
+        >
           <div className="px-4 py-4 flex flex-col gap-1">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#7BC99A] hover:text-[#20D879] hover:bg-[#10291B] transition-colors"
+                className="px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
+                style={{ color: pathname === link.href ? '#0cc0df' : 'rgba(255,255,255,0.5)' }}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2 flex flex-col gap-2 border-t border-[#1e4a30] mt-2">
+            <div className="pt-3 flex flex-col gap-2 mt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center h-10 px-4 rounded-lg text-sm font-medium"
+                style={{ color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}
+              >
+                Sign in
+              </Link>
               <Link
                 href="/report"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-[#20D879] text-[#07100C] text-sm font-bold"
+                className="inline-flex items-center justify-center h-10 px-4 rounded-lg text-sm font-bold text-[#060d14]"
+                style={{ background: 'linear-gradient(135deg, rgba(12,192,223,0.875), rgba(255,222,89,0.875))' }}
               >
                 Report Abuse
-              </Link>
-              <Link
-                href="/dashboard"
-                onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center h-10 px-4 rounded-lg border border-[#1e4a30] text-[#7BC99A] text-sm font-medium"
-              >
-                Dashboard
               </Link>
             </div>
           </div>

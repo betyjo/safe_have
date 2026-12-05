@@ -95,11 +95,16 @@ export default function HomePage() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-none">
-            <span className="text-[#E8FFF3]">YOU ARE</span>
+            <span className="text-white">YOU ARE</span>
             <br />
             <span
-              className="text-[#20D879]"
-              style={{ textShadow: '0 0 40px rgba(32,216,121,0.4)' }}
+              style={{
+                background: 'linear-gradient(135deg, #0cc0df, #ffde59)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                filter: 'drop-shadow(0 0 30px rgba(12,192,223,0.4))',
+              }}
             >
               NOT ALONE
             </span>
@@ -114,13 +119,18 @@ export default function HomePage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/report"
-              className="inline-flex items-center justify-center h-13 px-8 rounded-xl bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] text-base font-black transition-all shadow-[0_0_20px_rgba(32,216,121,0.35)] hover:shadow-[0_0_32px_rgba(32,216,121,0.55)]"
+              className="inline-flex items-center justify-center h-13 px-8 rounded-xl text-base font-black transition-all text-[#060d14]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(12,192,223,0.875), rgba(255,222,89,0.875))',
+                boxShadow: '0 0 24px rgba(12,192,223,0.35)',
+              }}
             >
               Report Abuse Safely →
             </Link>
             <Link
               href="/ai-assistant"
-              className="inline-flex items-center justify-center h-13 px-8 rounded-xl border border-[#20D879] text-[#20D879] hover:bg-[#10291B] text-base font-semibold transition-all"
+              className="inline-flex items-center justify-center h-13 px-8 rounded-xl text-base font-semibold transition-all"
+              style={{ border: '1px solid rgba(12,192,223,0.4)', color: '#0cc0df' }}
             >
               ✦ Talk to AI Assistant
             </Link>
@@ -187,11 +197,23 @@ export default function HomePage() {
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
           <div
-            className="rounded-2xl border border-[#20D879]/30 bg-[#10291B] p-10 text-center"
-            style={{ boxShadow: '0 0 40px rgba(32,216,121,0.07)' }}
+            className="rounded-2xl p-10 text-center"
+            style={{
+              background: 'rgba(12,192,223,0.05)',
+              border: '1px solid rgba(12,192,223,0.2)',
+              boxShadow: '0 0 40px rgba(12,192,223,0.07)',
+            }}
           >
             <div className="text-4xl mb-4">✦</div>
-            <h2 className="text-3xl font-bold text-[#20D879] mb-3">
+            <h2
+              className="text-3xl font-bold mb-3"
+              style={{
+                background: 'linear-gradient(135deg, #0cc0df, #ffde59)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
               SAFEHAVEN AI Companion
             </h2>
             <p className="text-[#7BC99A] mb-6 max-w-xl mx-auto">
@@ -200,7 +222,11 @@ export default function HomePage() {
             </p>
             <Link
               href="/ai-assistant"
-              className="inline-flex items-center justify-center h-12 px-8 rounded-xl bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] font-black transition-all shadow-[0_0_16px_rgba(32,216,121,0.3)]"
+              className="inline-flex items-center justify-center h-12 px-8 rounded-xl font-black transition-all text-[#060d14]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(12,192,223,0.875), rgba(255,222,89,0.875))',
+                boxShadow: '0 0 16px rgba(12,192,223,0.3)',
+              }}
             >
               Start a conversation →
             </Link>

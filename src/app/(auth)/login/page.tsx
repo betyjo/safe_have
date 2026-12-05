@@ -35,44 +35,83 @@ export default function LoginPage() {
     }
   }
 
-  const inputCls = 'w-full bg-[#07100C] border border-[#1e4a30] focus:border-[#20D879] rounded-lg px-3 py-2.5 text-sm text-[#E8FFF3] placeholder-[#2d5a3d] outline-none transition-colors'
+  const inputCls = [
+    'w-full rounded-xl px-4 py-3 text-sm text-white placeholder-white/30',
+    'outline-none transition-all duration-200',
+    'bg-white/5 border border-white/10',
+    'focus:border-[#0cc0df] focus:bg-white/8 focus:shadow-[0_0_0_2px_rgba(12,192,223,0.2)]',
+  ].join(' ')
 
   return (
     <>
-      <h1 className="text-2xl font-bold text-[#E8FFF3] mb-1">Sign in</h1>
-      <p className="text-sm text-[#4a7a5e] mb-6">Welcome back to SAFEHAVEN.</p>
+      <h1 className="text-2xl font-bold text-white mb-1">Sign in</h1>
+      <p className="text-sm text-white/40 mb-7">Welcome back to SAFEHAVEN.</p>
 
       {error && (
-        <div className="mb-4 p-3 bg-[#ff4d4d]/10 border border-[#ff4d4d]/30 rounded-lg text-[#ff9999] text-sm">{error}</div>
+        <div className="mb-5 p-3 rounded-xl bg-[#ff4d4d]/10 border border-[#ff4d4d]/30 text-[#ff9999] text-sm">
+          {error}
+        </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-[#7BC99A] mb-1.5">Email</label>
-          <input id="email" type="email" required value={email} onChange={e => setEmail(e.target.value)}
-            className={inputCls} placeholder="you@example.com" />
+          <label htmlFor="email" className="block text-xs font-semibold text-white/50 uppercase tracking-widest mb-2">
+            Email address
+          </label>
+          <input
+            id="email" type="email" required autoComplete="email"
+            value={email} onChange={e => setEmail(e.target.value)}
+            className={inputCls} placeholder="you@example.com"
+          />
         </div>
+
         <div>
-          <div className="flex justify-between items-center mb-1.5">
-            <label htmlFor="password" className="text-sm font-medium text-[#7BC99A]">Password</label>
-            <Link href="/forgot-password" className="text-xs text-[#20D879] hover:underline">Forgot password?</Link>
+          <div className="flex justify-between items-center mb-2">
+            <label htmlFor="password" className="text-xs font-semibold text-white/50 uppercase tracking-widest">
+              Password
+            </label>
+            <Link href="/forgot-password" className="text-xs text-[#0cc0df] hover:text-[#ffde59] transition-colors">
+              Forgot password?
+            </Link>
           </div>
-          <input id="password" type="password" required value={password} onChange={e => setPassword(e.target.value)}
-            className={inputCls} placeholder="••••••••" />
+          <input
+            id="password" type="password" required autoComplete="current-password"
+            value={password} onChange={e => setPassword(e.target.value)}
+            className={inputCls} placeholder="••••••••"
+          />
         </div>
-        <button type="submit" disabled={loading}
-          className="w-full h-11 bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] font-bold rounded-lg transition-all shadow-[0_0_12px_rgba(32,216,121,0.25)] disabled:opacity-50 disabled:shadow-none">
-          {loading ? 'Signing in…' : 'Sign in'}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full h-12 rounded-xl font-bold text-sm transition-all disabled:opacity-50"
+          style={{
+            background: loading
+              ? 'rgba(12,192,223,0.4)'
+              : 'linear-gradient(135deg, rgba(12,192,223,0.875), rgba(255,222,89,0.875))',
+            color: '#060d14',
+            boxShadow: loading ? 'none' : '0 0 20px rgba(12,192,223,0.3)',
+          }}
+        >
+          {loading ? 'Signing in…' : 'Sign in →'}
         </button>
       </form>
 
-      <p className="text-sm text-[#4a7a5e] text-center mt-6">
-        Don&apos;t have an account?{' '}
-        <Link href="/signup" className="text-[#20D879] font-medium hover:underline">Create one</Link>
-      </p>
-      <p className="text-xs text-[#2d5a3d] text-center mt-2">
-        You can also <Link href="/report" className="text-[#7BC99A] underline">submit a report anonymously</Link> without an account.
-      </p>
+      <div className="mt-6 pt-6 border-t border-white/10 space-y-3 text-center">
+        <p className="text-sm text-white/40">
+          Don&apos;t have an account?{' '}
+          <Link href="/signup" className="text-[#0cc0df] font-semibold hover:text-[#ffde59] transition-colors">
+            Create one
+          </Link>
+        </p>
+        <p className="text-xs text-white/25">
+          Or{' '}
+          <Link href="/report" className="text-white/40 underline hover:text-white/60 transition-colors">
+            submit a report anonymously
+          </Link>{' '}
+          without an account
+        </p>
+      </div>
     </>
   )
 }
