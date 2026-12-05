@@ -121,7 +121,7 @@ export async function POST(request: Request) {
     contents.push({ role: 'user', parts: [{ text: message }] })
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-2.0-flash',
       contents,
       config: {
         systemInstruction: language === 'am' ? SYSTEM_PROMPT_AM : SYSTEM_PROMPT_EN,
@@ -135,19 +135,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply })
 
   } catch (err: unknown) {
-    console.error('Gemini error:', err)
+    console.error('Gemini error:', JSON.stringify(err, Object.getOwnPropertyNames(err as object)))
 
-    const apiErr = err as { status?: number; message?: string }
-    const status = apiErr?.status ?? 0
-    const msg = err instanceof Error ? err.message : ''
+    const apiErr = err as { status?: number; code?: string; message?: string }
+    const httpStatus = apiErr?.status ?? 0
+    const code = apiErr?.code ?? ''
+    const msg = err instanceof Error ? err.message : String(err)
 
     if (msg.includes('GEMINI_API_KEY is not configured')) {
       return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
     }
-    if (status === 401 || msg.includes('API key')) {
+    if (httpStatus === 400 || msg.includes('API_KEY_INVALID') || code === 'API_KEY_INVALID') {
+      return NextResponse.json({ error: 'AI service has an invalid API key. Please check configuration.' }, { status: 503 })
+    }
+    if (httpStatus === 401 || msg.toLowerCase().includes('api key')) {
       return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
     }
-    if (status === 429 || msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED')) {
+    if (httpStatus === 429 || msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED') || code === 'RESOURCE_EXHAUSTED') {
       return NextResponse.json(
         { error: 'AI service has reached its usage limit. Please try again later.' },
         { status: 503 }
