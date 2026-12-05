@@ -129,7 +129,7 @@ export default function SignupPage() {
           <input
             id="email" type="email" required autoComplete="email"
             value={email} onChange={e => setEmail(e.target.value)}
-            className={inputCls} placeholder="you@example.com"
+            className={inputCls} placeholder="name@gmail.com"
           />
         </div>
 
