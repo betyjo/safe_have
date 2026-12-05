@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import OpenAI from 'openai'
+import { GoogleGenAI } from '@google/genai'
 
-// Lazy initialisation — runs at request time, not at module evaluation / build time.
-// This prevents the build from failing when OPENAI_API_KEY is not set in the build environment.
-function getOpenAIClient() {
-  const apiKey = process.env.OPENAI_API_KEY
-  if (!apiKey) throw new Error('OPENAI_API_KEY is not configured')
-  return new OpenAI({ apiKey })
+// Lazy initialisation — runs at request time, never at module evaluation / build time.
+// Prevents build failure when GEMINI_API_KEY is absent in the CI/build environment.
+function getGeminiClient() {
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) throw new Error('GEMINI_API_KEY is not configured')
+  return new GoogleGenAI({ apiKey })
 }
 
 const chatSchema = z.object({
@@ -24,12 +24,12 @@ const rateLimits = new Map<string, { count: number; resetAt: number }>()
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now()
-  const window = 60 * 60 * 1000 // 1 hour
+  const windowMs = 60 * 60 * 1000 // 1 hour
   const limit = 40
 
   const entry = rateLimits.get(ip)
   if (!entry || now > entry.resetAt) {
-    rateLimits.set(ip, { count: 1, resetAt: now + window })
+    rateLimits.set(ip, { count: 1, resetAt: now + windowMs })
     return true
   }
   if (entry.count >= limit) return false
@@ -108,43 +108,54 @@ export async function POST(request: Request) {
   const { message, language, history } = result.data
 
   try {
-    const client = getOpenAIClient()
-    const completion = await client.chat.completions.create({
-      model: 'gpt-4o',
-      messages: [
-        { role: 'system', content: language === 'am' ? SYSTEM_PROMPT_AM : SYSTEM_PROMPT_EN },
-        ...history.map(m => ({ role: m.role, content: m.content })),
-        { role: 'user', content: message },
-      ],
-      max_tokens: 600,
-      temperature: 0.7,
+    const ai = getGeminiClient()
+
+    // Build conversation history in Gemini's Content format.
+    // Gemini uses 'model' for assistant turns (not 'assistant').
+    const contents = history.map(m => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }))
+
+    // Add the new user message
+    contents.push({ role: 'user', parts: [{ text: message }] })
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents,
+      config: {
+        systemInstruction: language === 'am' ? SYSTEM_PROMPT_AM : SYSTEM_PROMPT_EN,
+        maxOutputTokens: 600,
+        temperature: 0.7,
+      },
     })
 
-    const reply = completion.choices[0]?.message?.content ?? 'I could not generate a response. Please try again.'
+    const reply = response.text ?? 'I could not generate a response. Please try again.'
 
     return NextResponse.json({ reply })
+
   } catch (err: unknown) {
-    console.error('OpenAI error:', err)
+    console.error('Gemini error:', err)
 
-    // openai SDK throws APIError — check code/type directly
-    const apiErr = err as { code?: string; type?: string; status?: number; message?: string }
-    const code = apiErr?.code ?? ''
+    const apiErr = err as { status?: number; message?: string }
     const status = apiErr?.status ?? 0
+    const msg = err instanceof Error ? err.message : ''
 
-    if (code === 'credit_balance_exhausted' || code === 'insufficient_quota' || status === 429) {
+    if (msg.includes('GEMINI_API_KEY is not configured')) {
+      return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
+    }
+    if (status === 401 || msg.includes('API key')) {
+      return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
+    }
+    if (status === 429 || msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED')) {
       return NextResponse.json(
-        { error: 'The AI service has reached its usage limit. Please top up at platform.openai.com/billing and try again.' },
+        { error: 'AI service has reached its usage limit. Please try again later.' },
         { status: 503 }
       )
     }
-    if (code === 'invalid_api_key' || status === 401) {
-      return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
-    }
-    // Key missing entirely (thrown by getOpenAIClient)
-    const msg = err instanceof Error ? err.message : ''
-    if (msg.includes('OPENAI_API_KEY is not configured')) {
-      return NextResponse.json({ error: 'AI service is not configured.' }, { status: 503 })
-    }
-    return NextResponse.json({ error: 'AI service temporarily unavailable. Please try again in a moment.' }, { status: 503 })
+    return NextResponse.json(
+      { error: 'AI service temporarily unavailable. Please try again in a moment.' },
+      { status: 503 }
+    )
   }
 }
