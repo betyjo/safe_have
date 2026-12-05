@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { ServiceProvider } from '@/types'
 
+export const instant = false
+
 export const metadata: Metadata = { title: 'All Organisations' }
 
 const CATEGORIES = ['Emergency', 'Healthcare', 'Legal', 'Counselling', 'Shelter', 'Financial', 'Education', 'Employment']

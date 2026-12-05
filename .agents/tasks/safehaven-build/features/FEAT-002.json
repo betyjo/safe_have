@@ -1,0 +1,37 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Multilingual support (English + Amharic) using a cookie-based language switcher, translation files for all UI strings, and application of translations to Navbar, Footer, home page, report forms, and find-support page. Independent of FEAT-001 in logic but should run after it so translated strings are applied to already-re-skinned components.",
+  "status": "pending",
+  "steps": [
+    "1. Create src/lib/i18n/translations/en.ts: export default object covering 80+ keys organized in namespaces: nav (home, findSupport, volunteer, reportProblem, howItWorks, about, aiAssistant, reportAbuse), footer (tagline, platform, resources, disclaimer), hero (title, tagline, ctaReport, ctaSupport), home (howItWorksTitle, step1Title, step1Desc, step2Title, step2Desc, step3Title, step3Desc, safetyTitle, safetyTip1, safetyTip2, safetyTip3, emergencyNotice), report (pageTitle, directTitle, directDesc, thirdPartyTitle, thirdPartyDesc, step1Title, step1Desc, step2Title, step3Title, step4Title, step5Title, submitBtn, backBtn, continueBtn, successTitle, successDesc), findSupport (pageTitle, pageDesc, demoWarning, noResults, emergencyNote, categoryAll), volunteer (pageTitle, pageDesc, nameLabel, emailLabel, phoneLabel, availabilityLabel, consentLabel, submitBtn, successTitle, successDesc), auth (signIn, signInDesc, createAccount, email, password, forgotPassword, signUp, orSignIn), ai (pageTitle, disclaimer, placeholder, quickPrompt1, quickPrompt2, quickPrompt3, quickPrompt4, quickPrompt5, quickPrompt6, langEN, langAM, errorMsg, typingIndicator), common (loading, error, success, cancel, submit, back, next, required, optional, close).",
+    "2. Create src/lib/i18n/translations/am.ts: same keys as en.ts but with accurate Amharic translations for GBV/support context. Key translations include: nav.reportAbuse='ጥቃት ሪፖርት አድርጉ', nav.findSupport='ድጋፍ ፈልጉ', nav.volunteer='በጎ ፈቃደኛ ሁኑ', nav.aiAssistant='AI ረዳት', hero.title='SAFEHAVEN', hero.tagline='ብቻዎ አይደሉም። እርዳታ አለ።', report.step1Title='ምን ሆነ?', findSupport.pageTitle='ድጋፍ ፈልጉ', ai.disclaimer='እኔ AI ረዳት ነኝ — ቴራፒስት ወይም ጠበቃ አይደሉም። ለድንገተኛ ሁኔታ፣ ወዲያውኑ የአደጋ ጊዜ አገልግሎቶችን ይደውሉ።', etc. Use accurate Amharic script throughout.",
+    "3. Create src/lib/i18n/index.ts: export type Lang = 'en' | 'am'; export function getTranslations(lang: Lang) returning the appropriate translation object; export function detectLang(cookieValue: string | undefined): Lang that returns 'am' if cookieValue === 'am' else 'en'.",
+    "4. Create src/lib/i18n/client.ts ('use client'): export function useTranslations() that reads document.cookie for lang= on mount, returns { t: TranslationObject, lang, setLang: (l: Lang) => void }. setLang writes document.cookie = `lang=${l}; path=/; max-age=31536000` then calls router.refresh() (import useRouter from next/navigation).",
+    "5. Create src/components/layout/LanguageSwitcher.tsx ('use client'): uses useTranslations() from @/lib/i18n/client. Renders two pill buttons EN | ሀ (Amharic abbreviation). Active pill: bg-[var(--color-accent)] text-black. Inactive: border border-[var(--color-border)] text-[var(--color-text-muted)]. On click calls setLang.",
+    "6. Apply translations to src/components/layout/Navbar.tsx: it is already 'use client'. Import useTranslations from @/lib/i18n/client. Replace hardcoded navLinks labels with t('nav.home'), t('nav.findSupport'), etc. Replace 'Report Abuse' button text with t('nav.reportAbuse'). Import and render <LanguageSwitcher /> next to QuickExit.",
+    "7. Apply translations to src/app/page.tsx (server component): import cookies from 'next/headers', await cookies(), call detectLang(cookieStore.get('lang')?.value), call getTranslations(lang), pass translated strings as props to JSX sections. Hero title becomes t.hero.title, tagline becomes t.hero.tagline, etc.",
+    "8. Apply translations to src/app/find-support/page.tsx (server component): same pattern — await cookies(), detectLang, getTranslations, use t.findSupport.pageTitle etc. for heading and category labels.",
+    "9. Apply translations to src/app/report/direct/page.tsx ('use client'): import useTranslations, replace step titles, button labels, field labels with t.report.* keys.",
+    "10. Apply translations to src/app/report/third-party/page.tsx ('use client'): same pattern.",
+    "11. Apply translations to src/components/layout/Footer.tsx: make it a 'use client' component (or extract it to a client wrapper). Use useTranslations() to translate footer tagline and section headings.",
+    "12. Apply translations to src/app/volunteer/page.tsx ('use client'): translate page title, labels, button, success message."
+  ],
+  "acceptance_criteria": [
+    "`npm run build` completes with 0 TypeScript errors",
+    "src/lib/i18n/translations/en.ts and am.ts both export objects with 80+ keys",
+    "src/lib/i18n/index.ts exports getTranslations and detectLang",
+    "src/lib/i18n/client.ts exports useTranslations hook",
+    "LanguageSwitcher component renders in Navbar",
+    "Switching to Amharic writes lang=am cookie and nav links display in Amharic",
+    "Home page hero title and tagline change language when lang cookie is set",
+    "Report form step titles and button labels change language when lang cookie is set"
+  ],
+  "verification": [
+    "npm run build — must exit with code 0",
+    "In browser: open /, click AM button in Navbar, verify nav links and hero text change to Amharic",
+    "Navigate to /report/direct, verify step titles are in Amharic when lang=am"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

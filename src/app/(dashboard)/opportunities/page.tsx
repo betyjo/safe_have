@@ -1,6 +1,8 @@
 import { requireAuth } from '@/lib/auth'
 import Link from 'next/link'
 
+export const instant = false
+
 export default async function OpportunitiesPage() {
   await requireAuth()
 

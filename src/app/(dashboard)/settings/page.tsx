@@ -1,5 +1,7 @@
 import { requireAuth } from '@/lib/auth'
 
+export const instant = false
+
 export default async function SettingsPage() {
   const user = await requireAuth()
 

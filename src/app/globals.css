@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07100C;
+  --foreground: #E8FFF3;
 }
 
 @theme inline {
@@ -10,27 +10,55 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-primary: #1e3a5f;
-  --color-primary-dark: #142847;
-  --color-primary-light: #e8eef7;
-  --color-accent: #c0616b;
-  --color-accent-light: #fdf0f1;
-  --color-safe: #2d6a4f;
-  --color-warning: #b45309;
-  --color-danger: #991b1b;
-  --color-surface: #fafaf8;
-  --color-muted: #64748b;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Futuristic green × black palette */
+  --color-bg-base:     #07100C;
+  --color-bg-surface:  #10291B;
+  --color-bg-elevated: #163522;
+  --color-bg-card:     #122018;
+
+  --color-accent:      #20D879;
+  --color-accent-light:#A4FFD0;
+  --color-accent-dim:  #0d6e3a;
+  --color-accent-glow: rgba(32, 216, 121, 0.15);
+
+  --color-text-primary:   #E8FFF3;
+  --color-text-secondary: #7BC99A;
+  --color-text-muted:     #4a7a5e;
+
+  --color-border:        #1e4a30;
+  --color-border-accent: #20D879;
+
+  --color-danger:  #ff4d4d;
+  --color-warning: #f59e0b;
+  --color-success: #20D879;
+  --color-info:    #38bdf8;
+
+  /* Legacy aliases kept for existing components */
+  --color-primary:       #20D879;
+  --color-primary-dark:  #0d6e3a;
+  --color-primary-light: #A4FFD0;
+  --color-accent-red:    #ff4d4d;
+  --color-safe:          #20D879;
+  --color-surface:       #10291B;
+  --color-muted:         #4a7a5e;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
+
+/* Glow utility */
+.glow-accent { box-shadow: 0 0 20px var(--color-accent-glow); }
+.text-glow   { text-shadow: 0 0 20px rgba(32, 216, 121, 0.5); }
+
+/* Selection color */
+::selection { background: var(--color-accent-dim); color: var(--color-accent-light); }

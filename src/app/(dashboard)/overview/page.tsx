@@ -2,6 +2,8 @@ import { requireAuth, getUserRole } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 
+export const instant = false
+
 export default async function DashboardOverviewPage() {
   const user = await requireAuth()
   const role = await getUserRole(user.id)

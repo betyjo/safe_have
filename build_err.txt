@@ -1,0 +1,9 @@
+Error occurred prerendering page "/about". Read more: https://nextjs.org/docs/messages/prerender-error
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+Error occurred prerendering page "/_global-error". Read more: https://nextjs.org/docs/messages/prerender-error
+TypeError: Cannot read properties of null (reading 'useContext')
+    at ignore-listed frames {
+  digest: '314424585'
+}
+Export encountered an error on /about/page: /about, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

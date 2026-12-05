@@ -1,7 +1,11 @@
 {
-  "task_id": "task-safehaven-build",
-  "task_description": "Build the full SAFEHAVEN GBV reporting and support platform on the existing Next.js 16 / Supabase project. Covers foundation (design system, types, auth helpers, UI components, Navbar, Footer), public pages, authentication flows, reporting system (highest priority), role-based dashboards, and support/independence pages.",
+  "task_id": "task-safehaven-full-build",
+  "task_description": "Full build of SAFEHAVEN GBV platform: dark neon-green design system, multilingual EN/AM support, volunteer dashboard with opportunities, and OpenAI-powered RAG chat assistant",
   "status": "pending",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "feature_order": [
+    "FEAT-001",
+    "FEAT-002",
+    "FEAT-003"
+  ],
   "blocked_reason": null
 }

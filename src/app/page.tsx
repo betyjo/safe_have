@@ -1,172 +1,250 @@
 import Link from 'next/link'
-import { QuickExit } from '@/components/layout/QuickExit'
 
 export default function HomePage() {
   return (
-    <main className="flex-1">
-      {/* Hero */}
-      <section className="bg-[#1e3a5f] text-white py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            You are not alone. Help is here.
+    <main className="flex-1 bg-[#07100C]">
+
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+
+        {/* SVG background art — abstract female silhouette + particle network */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <svg
+            className="w-full h-full"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="heroGlow" cx="60%" cy="40%" r="50%">
+                <stop offset="0%" stopColor="#20D879" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#07100C" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="heroGlow2" cx="20%" cy="80%" r="40%">
+                <stop offset="0%" stopColor="#A4FFD0" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#07100C" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Background fill */}
+            <rect width="1440" height="900" fill="#07100C" />
+            <rect width="1440" height="900" fill="url(#heroGlow)" />
+            <rect width="1440" height="900" fill="url(#heroGlow2)" />
+
+            {/* Fine grid */}
+            <g stroke="#1e4a30" strokeWidth="0.4" opacity="0.5">
+              {Array.from({ length: 30 }).map((_, i) => (
+                <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50} y2="900" />
+              ))}
+              {Array.from({ length: 20 }).map((_, i) => (
+                <line key={`h${i}`} x1="0" y1={i * 50} x2="1440" y2={i * 50} />
+              ))}
+            </g>
+
+            {/* Abstract female silhouette */}
+            <g opacity="0.18" fill="none" stroke="#20D879" strokeWidth="1.2">
+              {/* Head */}
+              <ellipse cx="900" cy="180" rx="55" ry="65" />
+              {/* Neck */}
+              <rect x="882" y="242" width="36" height="38" rx="6" />
+              {/* Shoulders + torso */}
+              <path d="M780 290 Q900 260 1020 290 L1040 480 Q900 520 760 480 Z" />
+              {/* Arms */}
+              <path d="M780 300 Q730 380 760 460" />
+              <path d="M1020 300 Q1070 380 1040 460" />
+            </g>
+
+            {/* Particle network */}
+            {[
+              [120, 150], [220, 300], [80, 420], [310, 200], [180, 500],
+              [400, 130], [500, 320], [350, 480], [600, 200], [480, 580],
+              [1200, 180], [1100, 320], [1300, 420], [1050, 500], [1350, 280],
+              [700, 700], [850, 750], [600, 820], [1000, 760], [1150, 680],
+            ].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="2.5" fill="#20D879" opacity="0.5" />
+            ))}
+
+            {/* Connecting lines between particles */}
+            {[
+              '120,150 220,300', '220,300 180,500', '120,150 310,200',
+              '310,200 400,130', '400,130 500,320', '500,320 350,480',
+              '1200,180 1100,320', '1100,320 1050,500', '1200,180 1300,420',
+              '700,700 850,750', '850,750 1000,760', '600,820 700,700',
+            ].map((pts, i) => (
+              <polyline
+                key={i}
+                points={pts}
+                fill="none"
+                stroke="#20D879"
+                strokeWidth="0.6"
+                opacity="0.2"
+              />
+            ))}
+
+            {/* Accent circles */}
+            <circle cx="900" cy="450" r="280" stroke="#20D879" strokeWidth="0.5" fill="none" opacity="0.07" />
+            <circle cx="900" cy="450" r="380" stroke="#20D879" strokeWidth="0.3" fill="none" opacity="0.04" />
+          </svg>
+        </div>
+
+        {/* Hero content */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#1e4a30] bg-[#10291B]/60 text-[#7BC99A] text-xs font-medium mb-8 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#20D879] animate-pulse" />
+            Secure · Confidential · Anonymous
+          </div>
+
+          <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-none">
+            <span className="text-[#E8FFF3]">YOU ARE</span>
+            <br />
+            <span
+              className="text-[#20D879]"
+              style={{ textShadow: '0 0 40px rgba(32,216,121,0.4)' }}
+            >
+              NOT ALONE
+            </span>
           </h1>
-          <p className="text-xl text-[#e8eef7] mb-8 max-w-2xl mx-auto">
-            SAFEHAVEN provides a confidential, secure space to report abuse, access support services,
-            and begin the journey toward safety and recovery.
+
+          <p className="text-lg md:text-xl text-[#7BC99A] mb-10 max-w-2xl mx-auto leading-relaxed">
+            SAFEHAVEN is a secure platform for reporting gender-based violence,
+            accessing verified support, and rebuilding independence — with AI
+            guidance available 24/7.
           </p>
+
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/report"
-              className="inline-flex items-center justify-center h-12 px-8 bg-[#c0616b] hover:bg-[#a84f58] text-white font-semibold rounded-lg transition-colors text-base"
+              className="inline-flex items-center justify-center h-13 px-8 rounded-xl bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] text-base font-black transition-all shadow-[0_0_20px_rgba(32,216,121,0.35)] hover:shadow-[0_0_32px_rgba(32,216,121,0.55)]"
             >
-              Report Abuse Safely
+              Report Abuse Safely →
             </Link>
             <Link
-              href="/find-support"
-              className="inline-flex items-center justify-center h-12 px-8 bg-white text-[#1e3a5f] hover:bg-[#e8eef7] font-semibold rounded-lg transition-colors text-base"
+              href="/ai-assistant"
+              className="inline-flex items-center justify-center h-13 px-8 rounded-xl border border-[#20D879] text-[#20D879] hover:bg-[#10291B] text-base font-semibold transition-all"
             >
-              Find Support
+              ✦ Talk to AI Assistant
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA Cards */}
-      <section className="py-16 px-4 bg-[#fafaf8]">
+      {/* ── THREE CTAs ──────────────────────────────────────── */}
+      <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
-              <div className="w-12 h-12 bg-[#fdf0f1] rounded-full flex items-center justify-center mb-4">
-                <span className="text-2xl">🛡️</span>
-              </div>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">Report Abuse Safely</h2>
-              <p className="text-gray-600 mb-6 flex-1">
-                Submit a confidential report about abuse you experienced or witnessed.
-                You can remain anonymous.
-              </p>
-              <Link
-                href="/report"
-                className="inline-flex items-center justify-center h-10 px-4 bg-[#c0616b] hover:bg-[#a84f58] text-white font-semibold rounded-lg transition-colors text-sm"
+            {[
+              {
+                icon: '🛡️',
+                title: 'Report Abuse Safely',
+                desc: 'Submit a confidential report about abuse you experienced or witnessed. Anonymous reporting available.',
+                href: '/report',
+                label: 'Start a Report',
+                accent: true,
+              },
+              {
+                icon: '🤝',
+                title: 'Find Support',
+                desc: 'Connect with verified organisations offering emergency help, healthcare, legal aid, counselling, and shelter.',
+                href: '/find-support',
+                label: 'Browse Services',
+                accent: false,
+              },
+              {
+                icon: '🌱',
+                title: 'Rebuild Independence',
+                desc: 'Access resources for financial independence, employment, housing, training, and volunteer opportunities.',
+                href: '/rebuild',
+                label: 'Explore Resources',
+                accent: false,
+              },
+            ].map(card => (
+              <div
+                key={card.title}
+                className="rounded-2xl border border-[#1e4a30] bg-[#10291B] p-8 flex flex-col hover:border-[#20D879] hover:shadow-[0_0_20px_rgba(32,216,121,0.08)] transition-all group"
               >
-                Start a Report
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
-              <div className="w-12 h-12 bg-[#e8eef7] rounded-full flex items-center justify-center mb-4">
-                <span className="text-2xl">🤝</span>
+                <div className="text-3xl mb-4">{card.icon}</div>
+                <h2 className="text-xl font-bold text-[#E8FFF3] mb-3 group-hover:text-[#20D879] transition-colors">
+                  {card.title}
+                </h2>
+                <p className="text-[#7BC99A] text-sm mb-6 flex-1 leading-relaxed">{card.desc}</p>
+                <Link
+                  href={card.href}
+                  className={`inline-flex items-center justify-center h-10 px-5 rounded-lg text-sm font-semibold transition-all ${
+                    card.accent
+                      ? 'bg-[#20D879] text-[#07100C] hover:bg-[#A4FFD0]'
+                      : 'border border-[#1e4a30] text-[#7BC99A] hover:border-[#20D879] hover:text-[#20D879]'
+                  }`}
+                >
+                  {card.label}
+                </Link>
               </div>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">Find Support</h2>
-              <p className="text-gray-600 mb-6 flex-1">
-                Connect with verified support organisations offering emergency help,
-                healthcare, legal aid, counselling, shelter, and financial assistance.
-              </p>
-              <Link
-                href="/find-support"
-                className="inline-flex items-center justify-center h-10 px-4 bg-[#1e3a5f] hover:bg-[#142847] text-white font-semibold rounded-lg transition-colors text-sm"
-              >
-                Browse Services
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 flex flex-col">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                <span className="text-2xl">🌱</span>
-              </div>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">Rebuild Independence</h2>
-              <p className="text-gray-600 mb-6 flex-1">
-                Access resources for financial independence, training, employment, housing,
-                and volunteering opportunities.
-              </p>
-              <Link
-                href="/rebuild"
-                className="inline-flex items-center justify-center h-10 px-4 bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold rounded-lg transition-colors text-sm"
-              >
-                Explore Resources
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Safety Notice */}
-      <section className="py-10 px-4 bg-yellow-50 border-y border-yellow-200">
+      {/* ── AI ASSISTANT BANNER ─────────────────────────────── */}
+      <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row items-start gap-4">
-            <span className="text-2xl flex-shrink-0">⚠️</span>
-            <div>
-              <h3 className="font-bold text-yellow-900 mb-2">Your safety while using this site</h3>
-              <ul className="text-yellow-800 text-sm space-y-1 list-disc list-inside">
-                <li>
-                  The <strong>Quick Exit</strong> button (red button in the navigation bar) will immediately
-                  navigate you to Google if you need to leave quickly.
-                </li>
-                <li>
-                  Quick Exit does <strong>not</strong> erase your browser history. Use private/incognito
-                  mode to avoid leaving traces, or clear your history manually afterwards.
-                </li>
-                <li>
-                  You can submit reports without creating an account to protect your anonymity.
-                </li>
-              </ul>
-              <div className="mt-3">
-                <QuickExit />
-              </div>
-            </div>
+          <div
+            className="rounded-2xl border border-[#20D879]/30 bg-[#10291B] p-10 text-center"
+            style={{ boxShadow: '0 0 40px rgba(32,216,121,0.07)' }}
+          >
+            <div className="text-4xl mb-4">✦</div>
+            <h2 className="text-3xl font-bold text-[#20D879] mb-3">
+              SAFEHAVEN AI Companion
+            </h2>
+            <p className="text-[#7BC99A] mb-6 max-w-xl mx-auto">
+              Ask anything about GBV, available services, legal rights, or how to submit a report.
+              Available 24/7 in English and Amharic.
+            </p>
+            <Link
+              href="/ai-assistant"
+              className="inline-flex items-center justify-center h-12 px-8 rounded-xl bg-[#20D879] hover:bg-[#A4FFD0] text-[#07100C] font-black transition-all shadow-[0_0_16px_rgba(32,216,121,0.3)]"
+            >
+              Start a conversation →
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-16 px-4 bg-white">
+      {/* ── HOW IT WORKS ───────────────────────────────────── */}
+      <section className="py-20 px-4 border-t border-[#1e4a30]">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How it works</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#1e3a5f]">1</span>
+          <h2 className="text-3xl font-bold text-center text-[#E8FFF3] mb-14">How it works</h2>
+          <div className="grid md:grid-cols-3 gap-10">
+            {[
+              { n: '01', title: 'Submit a report', desc: 'Complete a confidential report at your own pace. No account required. Your privacy is protected.' },
+              { n: '02', title: 'Caseworker review', desc: 'A trained caseworker reviews your report and identifies the most appropriate support services.' },
+              { n: '03', title: 'Connect & recover', desc: 'Get connected with verified support organisations and begin your path toward safety and independence.' },
+            ].map(step => (
+              <div key={step.n} className="text-center">
+                <div
+                  className="w-14 h-14 rounded-full border border-[#20D879] flex items-center justify-center mx-auto mb-5 text-[#20D879] font-black text-lg"
+                  style={{ boxShadow: '0 0 14px rgba(32,216,121,0.15)' }}
+                >
+                  {step.n}
+                </div>
+                <h3 className="font-semibold text-[#E8FFF3] mb-2">{step.title}</h3>
+                <p className="text-[#7BC99A] text-sm leading-relaxed">{step.desc}</p>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Submit a report</h3>
-              <p className="text-gray-600 text-sm">
-                Complete a confidential report at your own pace. No account required.
-                Your privacy is protected throughout.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#1e3a5f]">2</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Caseworker review</h3>
-              <p className="text-gray-600 text-sm">
-                A trained caseworker reviews your report and identifies the most
-                appropriate support services.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-14 h-14 bg-[#e8eef7] rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-[#1e3a5f]">3</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Connect &amp; recover</h3>
-              <p className="text-gray-600 text-sm">
-                Get connected with verified support organisations and begin
-                your path toward safety and independence.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Emergency Notice */}
-      <section className="py-8 px-4 bg-red-700">
+      {/* ── SAFETY NOTICE ──────────────────────────────────── */}
+      <section className="py-10 px-4 bg-[#ff4d4d]/10 border-y border-[#ff4d4d]/30">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-white font-semibold text-lg">
-            If you are in immediate danger, call emergency services immediately.
+          <p className="text-[#ff4d4d] font-bold text-lg">
+            If you are in immediate danger, call emergency services now.
           </p>
-          <p className="text-red-200 text-sm mt-1">
-            This platform does not provide emergency response. Please contact your local emergency number.
+          <p className="text-[#E8FFF3]/60 text-sm mt-1">
+            SAFEHAVEN cannot dispatch emergency assistance. Use the Quick Exit button in the navbar to leave this site quickly.
           </p>
         </div>
       </section>
+
     </main>
   )
 }

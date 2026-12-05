@@ -2,6 +2,8 @@ import { requireRole } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 
+export const instant = false
+
 export default async function AdminOverviewPage() {
   await requireRole('admin')
 

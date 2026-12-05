@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import Link from 'next/link'
 import type { ProblemReport } from '@/types'
 
+export const instant = false
+
 const STATUS_BADGE: Record<string, string> = {
   open: 'bg-red-100 text-red-800',
   in_progress: 'bg-yellow-100 text-yellow-800',
